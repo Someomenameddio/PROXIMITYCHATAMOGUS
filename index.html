@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CrewVoice - Among Us Proximity Chat</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Login Screen -->
+        <div id="login-screen">
+            <h1>🚀 CrewVoice</h1>
+            <p>Among Us Proximity Chat for Friends & Family</p>
+            <div id="login-form">
+                <input type="text" id="player-name-input" placeholder="Enter Your Crewmate Name" maxlength="20">
+                <input type="text" id="room-code-input" placeholder="Room Code (e.g., SKLD)" maxlength="8">
+                <button id="join-room-btn">Join Voice Room</button>
+            </div>
+            <p id="status-text">Status: Disconnected</p>
+        </div>
+
+        <!-- In-Game UI (Hidden initially) -->
+        <div id="game-ui" class="hidden">
+            <h2>Voice Room: <span id="current-room-code"></span></h2>
+            <div id="player-list">
+                <h3>Players in Room:</h3>
+                <ul id="players-connected"></ul>
+            </div>
+            <div id="audio-controls">
+                <button id="mute-btn">Mute</button>
+                <button id="deafen-btn">Deafen</button>
+                <div class="slider-container">
+                    <label for="volume-slider">Volume:</label>
+                    <input type="range" id="volume-slider" min="0" max="100" value="80">
+                </div>
+            </div>
+            <div id="proximity-status">
+                <p>Players in range: <span id="players-in-range">0</span></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Socket.io client library (important for real-time communication) -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
